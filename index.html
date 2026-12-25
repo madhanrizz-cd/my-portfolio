@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portofolio Ramadhan Rizki Novri Purmayadi — Industrial Engineering, Manual QA, Microsoft Excel, administrasi proyek, dan pelaporan data." />
+  <meta property="og:title" content="Portfolio — Ramadhan Rizki Novri Purmayadi" />
+  <meta property="og:description" content="Rekam jejak pengalaman, proyek, pelatihan, sertifikat, dan kontak." />
+  <meta property="og:type" content="website" />
   <title>Portfolio — Ramadhan Rizki Novri Purmayadi</title>
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/ui.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Loncat ke konten utama</a>
+
   <!-- TOP NAVIGATION -->
   <header class="topbar">
     <div class="container topbar-inner">
@@ -18,18 +26,31 @@
         <span class="brand-sub">Industrial Eng &bull; Manual QA</span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#pengalaman">Pengalaman</a></li>
-        <li><a href="#karya">Karya</a></li>
-        <li><a href="#keahlian">Pendidikan</a></li>
-        <li><a href="#pelatihan">Pelatihan</a></li>
-        <li><a href="#sertifikat">Sertifikat</a></li>
-        <li><a href="#kontak">Kontak</a></li>
-      </ul>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Buka atau tutup menu navigasi"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="primaryNav" aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#pengalaman">Pengalaman</a></li>
+          <li><a href="#karya">Karya</a></li>
+          <li><a href="#keahlian">Pendidikan</a></li>
+          <li><a href="#pelatihan">Pelatihan</a></li>
+          <li><a href="#sertifikat">Sertifikat</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
 
       <div class="topbar-actions">
         <span class="availability-pill">
-          <span class="pulse-dot"></span>
+          <span class="pulse-dot" aria-hidden="true"></span>
           Open Entry-Level
         </span>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode gelap atau terang">
@@ -40,7 +61,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- HERO SECTION -->
     <section class="hero" id="beranda">
       <div class="container">
@@ -57,18 +78,18 @@
             </p>
             <div class="hero-meta-row">
               <span class="meta-badge">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                 Jatiwarna, Kota Bekasi
               </span>
               <span class="meta-badge">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                 UNINDRA (S.T.)
               </span>
             </div>
             <div class="hero-cta-row">
               <a href="#karya" class="btn-primary">
                 Lihat Karya
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
               <a href="#kontak" class="btn-outline">Hubungi Saya</a>
             </div>
@@ -76,14 +97,26 @@
 
           <!-- CENTER: MONOGRAM / FOTO PROFIL -->
           <div class="hero-center">
-            <div class="portrait-card">
+            <div class="portrait-card portrait-card--photo">
               <svg class="portrait-pattern" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <circle cx="160" cy="170" r="120" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 6"/>
                 <circle cx="160" cy="170" r="88" stroke="currentColor" stroke-opacity="0.18"/>
                 <path d="M0 320 Q 80 280, 160 320 T 320 320" stroke="currentColor" stroke-opacity="0.14"/>
                 <path d="M0 350 Q 80 310, 160 350 T 320 350" stroke="currentColor" stroke-opacity="0.1"/>
               </svg>
-              <div class="portrait-monogram">RR</div>
+
+              <div class="portrait-photo-frame">
+                <img
+                  src="assets/images/profil.jpg"
+                  alt="Foto profil Ramadhan Rizki Novri Purmayadi"
+                  width="320"
+                  height="400"
+                  loading="eager"
+                  onerror="this.closest('.portrait-photo-frame').classList.add('is-fallback');"
+                />
+                <span class="portrait-fallback-monogram" aria-hidden="true">RR</span>
+              </div>
+
               <div class="portrait-name">Ramadhan Rizki N. P.</div>
               <div class="portrait-sub">Quality Assurance &amp; Data Reporting</div>
               <div class="portrait-tags">
@@ -127,15 +160,14 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Rekam Jejak <span class="spark">✦</span></span>
+            <span class="eyebrow">Rekam Jejak <span class="spark" aria-hidden="true">✦</span></span>
             <h2 class="section-title">Pengalaman &amp; Proyek Pilihan</h2>
           </div>
           <a href="#karya" class="section-link">
             Lihat Karya &amp; Proyek
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
-
         <div class="projects-grid" id="projectsGrid"></div>
       </div>
     </section>
@@ -145,15 +177,24 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Karya Pilihan <span class="spark">✦</span></span>
+            <span class="eyebrow">Karya Pilihan <span class="spark" aria-hidden="true">✦</span></span>
             <h2 class="section-title">Karya &amp; Proyek</h2>
           </div>
-          <p class="section-sub">
-            Kumpulan proyek latihan dan karya yang dapat dilihat langsung melalui tautan di bawah.
-          </p>
+          <div class="carousel-head-right">
+            <p class="section-sub">
+              Geser ke samping untuk melihat seluruh karya. Klik tombol pada kartu untuk membuka tautan.
+            </p>
+            <div class="carousel-nav" aria-label="Navigasi karya dan proyek">
+              <button type="button" class="carousel-btn" id="workPrev" aria-label="Geser karya ke kiri">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="carousel-btn" id="workNext" aria-label="Geser karya ke kanan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
-
-        <div class="work-grid" id="workGrid"></div>
+        <div class="work-grid work-carousel" id="workGrid"></div>
       </div>
     </section>
 
@@ -281,25 +322,23 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Pengembangan Diri <span class="spark">✦</span></span>
+            <span class="eyebrow">Pengembangan Diri <span class="spark" aria-hidden="true">✦</span></span>
             <h2 class="section-title">Pelatihan &amp; Organisasi</h2>
           </div>
           <p class="section-sub">Rangkaian pelatihan daring di bidang Quality Assurance, Microsoft Excel, audit mutu ISO 9001:2015, dan manajemen proyek.</p>
         </div>
 
         <div class="two-col-records">
-          <!-- TRAINING LIST WITH FILTER -->
           <div>
             <div class="tabs-bar" id="trainingTabs" role="tablist" aria-label="Filter pelatihan">
-              <button type="button" class="tab-btn active" data-filter="all">Semua (9)</button>
-              <button type="button" class="tab-btn" data-filter="qa">QA &amp; Audit (4)</button>
-              <button type="button" class="tab-btn" data-filter="excel">Excel &amp; Data (4)</button>
-              <button type="button" class="tab-btn" data-filter="pm">Project Mgmt (1)</button>
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-filter="all">Semua (9)</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="qa">QA &amp; Audit (4)</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="excel">Excel &amp; Data (4)</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="pm">Project Mgmt (1)</button>
             </div>
-            <div class="training-grid" id="trainingGrid"></div>
+            <div class="training-grid" id="trainingGrid" role="tabpanel"></div>
           </div>
 
-          <!-- ORGANIZATION PANEL -->
           <aside class="org-panel">
             <h3 class="sub-heading" style="font-size:1.2rem;margin-bottom:16px;">Pengalaman Organisasi</h3>
             <div class="org-item">
@@ -327,15 +366,25 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Bukti Belajar <span class="spark">✦</span></span>
+            <span class="eyebrow">Bukti Belajar <span class="spark" aria-hidden="true">✦</span></span>
             <h2 class="section-title">Sertifikat &amp; Pelatihan</h2>
           </div>
-          <p class="section-sub">
-            Klik tombol pada setiap kartu untuk membuka file sertifikat atau tautan kredensial.
-          </p>
+          <div class="carousel-head-right">
+            <p class="section-sub">
+              Geser ke samping untuk melihat seluruh sertifikat. Klik tombol pada kartu untuk membuka PDF.
+            </p>
+            <div class="carousel-nav" aria-label="Navigasi sertifikat">
+              <button type="button" class="carousel-btn" id="certPrev" aria-label="Geser sertifikat ke kiri">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="carousel-btn" id="certNext" aria-label="Geser sertifikat ke kanan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="cert-grid" id="certGrid"></div>
+        <div class="cert-grid cert-carousel" id="certGrid"></div>
       </div>
     </section>
 
@@ -344,14 +393,14 @@
       <div class="container">
         <div class="contact-grid">
           <div>
-            <span class="eyebrow">Kontak <span class="spark">✦</span></span>
+            <span class="eyebrow">Kontak <span class="spark" aria-hidden="true">✦</span></span>
             <h2 class="contact-heading">Mari<br />Berkolaborasi</h2>
             <p class="contact-copy">
               Saat ini saya terbuka untuk peluang kerja entry-level di bidang Software QA, administrasi proyek, atau pelaporan data.
             </p>
             <a href="mailto:ramadhanrizkinovri@gmail.com" class="btn-primary">
               Kirim Email
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
 
@@ -362,7 +411,7 @@
               </span>
               <div class="contact-text">
                 <div class="contact-label">Email</div>
-                <div class="contact-val">ramadhanrizkinovri@gmail.com</div>
+                <a href="mailto:ramadhanrizkinovri@gmail.com" class="contact-val">ramadhanrizkinovri@gmail.com</a>
               </div>
               <button type="button" class="copy-btn" data-copy="ramadhanrizkinovri@gmail.com" data-label="Email">Salin</button>
             </div>
@@ -373,7 +422,7 @@
               </span>
               <div class="contact-text">
                 <div class="contact-label">Telepon / WhatsApp</div>
-                <div class="contact-val">08558874608</div>
+                <a href="tel:+628558874608" class="contact-val">08558874608</a>
               </div>
               <button type="button" class="copy-btn" data-copy="08558874608" data-label="Nomor telepon">Salin</button>
             </div>
@@ -417,7 +466,7 @@
         </div>
 
         <footer class="footer-bottom">
-          <span>&copy; 2026 Ramadhan Rizki Novri Purmayadi. Seluruh data bersumber dari CV resmi.</span>
+          <span>&copy; 2026 Ramadhan Rizki Novri Purmayadi.</span>
           <span>Portfolio Pribadi &bull; Mode Gelap &amp; Terang</span>
         </footer>
       </div>
@@ -425,12 +474,12 @@
   </main>
 
   <!-- MODAL DETAIL PENGALAMAN -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card">
       <div class="modal-media">
         <img id="modalImg" src="" alt="" />
         <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail pengalaman">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="modal-body">
