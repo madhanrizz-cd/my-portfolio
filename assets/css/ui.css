@@ -1575,6 +1575,7 @@ button {
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1639,26 +1640,89 @@ button {
 }
 
 /* =========================================
-   CERTIFICATE GRID — FLEX CENTER
+   CERTIFICATE CAROUSEL (SWIPE KE SAMPING)
    ========================================= */
-.cert-grid {
+.carousel-head-right {
   display: flex;
+  align-items: center;
+  gap: 16px;
   flex-wrap: wrap;
-  justify-content: center;   /* kartu < 4 otomatis di tengah */
-  gap: 14px;
 }
 
-.cert-card {
-  flex: 0 0 calc((100% - 42px) / 4);  /* 4 per baris (3 gap x 14px) */
-  max-width: calc((100% - 42px) / 4);
+.carousel-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.carousel-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cert-grid.cert-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 2px 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.cert-grid.cert-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cert-grid.cert-carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cert-grid.cert-carousel::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.cert-grid.cert-carousel .cert-card {
+  flex: 0 0 265px;
+  max-width: 265px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+  .cert-grid.cert-carousel .cert-card {
+    flex: 0 0 82vw;
+    max-width: 280px;
+  }
+
+  .carousel-nav {
+    display: none;
+  }
 }
 
 .cert-card:hover {
@@ -1693,6 +1757,7 @@ button {
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1755,4 +1820,234 @@ button {
     flex: 0 0 100%;
     max-width: 100%;
   }
+}
+
+/* =========================================
+   ACCESSIBILITY, FOCUS & MOBILE NAV
+   ========================================= */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 0 9px;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 980px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .topbar-inner {
+    position: relative;
+  }
+
+  #primaryNav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-md);
+    padding: 14px 24px 18px;
+    z-index: 50;
+  }
+
+  #primaryNav.open {
+    display: block;
+  }
+
+  #primaryNav .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   WORK CAROUSEL (SWIPE KE SAMPING)
+   ========================================= */
+.work-grid.work-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 2px 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.work-grid.work-carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.work-grid.work-carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.work-grid.work-carousel::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.work-grid.work-carousel .work-card {
+  flex: 0 0 280px;
+  max-width: 280px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 600px) {
+  .work-grid.work-carousel .work-card {
+    flex: 0 0 82vw;
+    max-width: 300px;
+  }
+}
+
+/* FOTO PROFIL DI PORTRAIT CARD */
+.portrait-card--photo {
+  justify-content: flex-end;
+  padding: 18px;
+}
+
+.portrait-photo-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.portrait-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: contrast(1.04) saturate(0.92);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-card--photo:hover .portrait-photo-frame img {
+  transform: scale(1.03);
+}
+
+.portrait-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 11, 12, 0.92) 0%,
+    rgba(11, 11, 12, 0.35) 45%,
+    rgba(11, 11, 12, 0.08) 100%
+  );
+  pointer-events: none;
+}
+
+.portrait-fallback-monogram {
+  display: none;
+}
+
+.portrait-photo-frame.is-fallback img {
+  display: none;
+}
+
+.portrait-photo-frame.is-fallback .portrait-fallback-monogram {
+  position: relative;
+  z-index: 2;
+  width: 118px;
+  height: 118px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--quote-bg);
+  color: var(--quote-ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  border: 3px solid var(--surface);
+}
+
+/* Pastikan teks di atas foto tetap terbaca di mode terang maupun gelap */
+.portrait-card--photo .portrait-name {
+  color: #f7f5f2;
+}
+
+.portrait-card--photo .portrait-sub {
+  color: rgba(247, 245, 242, 0.82);
+}
+
+.portrait-card--photo .portrait-tags span {
+  background: rgba(20, 20, 22, 0.72);
+  border-color: rgba(243, 241, 238, 0.22);
+  color: #f7f5f2;
+  backdrop-filter: blur(6px);
 }
