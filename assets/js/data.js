@@ -3,7 +3,7 @@
 // =========================================
 // PENTING:
 // - Ganti "assets/images/..." dan "assets/files/..." dengan file asli Anda.
-// - Ganti URL link (https://github.com/USERNAME/...) dengan tautan asli.
+// - Ganti URL placeholder USERNAME dengan username/tautan asli.
 // - Gambar fallback otomatis dipakai bila file gambar belum tersedia.
 
 const FALLBACK_IMG =
@@ -18,7 +18,7 @@ const FALLBACK_IMG =
 // =========================================
 // PENGALAMAN KERJA
 // =========================================
-const EXPERIENCES = [
+window.EXPERIENCES = [
   {
     id: "hisense",
     num: "01",
@@ -27,7 +27,7 @@ const EXPERIENCES = [
     org: "PT Nusantara Express Transportindo",
     type: "Project-Based",
     period: "Sep – Des 2025",
-    image: "assets/images/proyek-hisense.jpg",
+    image: "assets/images/ifp.jpg",
     fallbackImage: FALLBACK_IMG,
     imageAlt: "Ruang rapat modern dengan layar Interactive Flat Panel",
     points: [
@@ -45,7 +45,7 @@ const EXPERIENCES = [
     org: "COFFITH Café and Kitchen",
     type: "Freelance / Kontrak",
     period: "Sep 2023 – Jul 2025",
-    image: "assets/images/proyek-coffith.jpg",
+    image: "assets/images/coffith.jpg",
     fallbackImage: FALLBACK_IMG,
     imageAlt: "Meja kafe estetik dengan cangkir kopi dan buku catatan keuangan",
     points: [
@@ -63,7 +63,7 @@ const EXPERIENCES = [
     org: "PT Idola Cahaya Semesta",
     type: "Part-Time",
     period: "Mei – Agustus 2025",
-    image: "assets/images/proyek-idola.jpg",
+    image: "assets/images/ics.jpg",
     fallbackImage: FALLBACK_IMG,
     imageAlt: "Lorong gudang distribusi modern dengan rak kotak tertata rapi",
     points: [
@@ -78,7 +78,7 @@ const EXPERIENCES = [
 // =========================================
 // PELATIHAN (untuk filter di section Pelatihan)
 // =========================================
-const TRAININGS = [
+window.TRAININGS = [
   { title: "Auditor Internal ISO 9001:2015", cat: "qa", label: "QA & Audit", brass: false },
   { title: "QA Test Technique", cat: "qa", label: "QA & Audit", brass: false },
   { title: "QA Introduction", cat: "qa", label: "QA & Audit", brass: false },
@@ -93,7 +93,7 @@ const TRAININGS = [
 // =========================================
 // KARYA / PROJECT + LINK
 // =========================================
-const PROJECTS = [
+window.PROJECTS = [
   {
     id: "dashboard-ifp",
     title: "Dashboard Monitoring Proyek IFP",
@@ -126,92 +126,293 @@ const PROJECTS = [
     link: "https://USERNAME.github.io/portfolio/",
     linkLabel: "Lihat Website",
     repo: "https://github.com/USERNAME/portfolio"
+  },
+  {
+    id: "xlsx-biaya-logistik",
+    title: "Analisis Biaya Logistik",
+    desc: "Workbook Excel untuk rekapitulasi dan evaluasi biaya distribusi serta pengiriman.",
+    tags: ["XLSX", "Logistik", "Cost Analysis"],
+    image: "assets/images/02-biaya-logistik.png",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Individu-Analisis-Biaya-Logistik.xlsx",
+    linkLabel: "Unduh XLSX",
+    repo: ""
+  },
+  {
+    id: "xlsx-sales-order",
+    title: "Automated Sales Order Recap",
+    desc: "Rekapitulasi pesanan penjualan otomatis untuk mempercepat pencatatan dan kontrol status.",
+    tags: ["XLSX", "Sales Order", "Automation"],
+    image: "assets/images/03-sales-order.png",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Individu-Automated-Sales-Order-Recap.xlsx",
+    linkLabel: "Unduh XLSX",
+    repo: ""
+  },
+  {
+    id: "xlsx-finance-cafe-v3",
+    title: "Finance Café 30 Hari",
+    desc: "Laporan keuangan operasional kafe 30 hari berbasis mutasi BCA.",
+    tags: ["XLSX", "Finance", "Cashflow"],
+    image: "assets/images/05-finance-cafe-v3.png",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Individu-Finance_Cafe_30Hari_BCA.xlsx",
+    linkLabel: "Unduh XLSX",
+    repo: ""
+  },
+  {
+    id: "xlsx-inventori-eoq",
+    title: "Manajemen Inventori & EOQ",
+    desc: "Perhitungan Economic Order Quantity dan monitoring stok untuk efisiensi persediaan.",
+    tags: ["XLSX", "EOQ", "Inventori"],
+    image: "assets/images/07-inventori-eoq.png",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Individu-Manajemen-Inventori-EOQ.xlsx",
+    linkLabel: "Unduh XLSX",
+    repo: ""
+  },
+  {
+    id: "xlsx-organisasi",
+    title: "Manajemen Organisasi",
+    desc: "Template administrasi, pembagian peran, dan pencatatan kegiatan organisasi.",
+    tags: ["XLSX", "Organisasi", "Administrasi"],
+    image: "assets/images/08-organisasi.png",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Individu-Manajemen-Organisasi.xlsx",
+    linkLabel: "Unduh XLSX",
+    repo: ""
+  },
+  {
+    id: "xlsx-spesimen-pivot",
+    title: "Pengiriman Spesimen (Siap Pivot)",
+    desc: "Dataset pengiriman spesimen yang sudah dirapikan dan distrukturkan untuk PivotTable.",
+    tags: ["XLSX", "PivotTable", "QA Data"],
+    image: "assets/images/09-spesimen.png",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Individu-Pengiriman_Spesimen_Siap_Pivot.xlsx",
+    linkLabel: "Unduh XLSX",
+    repo: ""
   }
 ];
 
 // =========================================
-// SERTIFIKAT + LINK
+// SERTIFIKAT + LINK (24 FILE PDF)
 // =========================================
-const CERTIFICATES = [
+window.CERTIFICATES = [
   {
-    title: "Auditor Internal ISO 9001:2015",
+    title: "Agregate Data in Microsoft Excel",
     issuer: "Pelatihan Daring",
-    date: "2025",
-    category: "QA & Audit",
-    image: "assets/images/sertifikat-iso-9001.jpg",
-    fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-iso-9001.pdf"
-  },
-  {
-    title: "QA Test Technique",
-    issuer: "Pelatihan Daring",
-    date: "2025",
-    category: "QA & Audit",
-    image: "assets/images/sertifikat-qa-test-technique.jpg",
-    fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-qa-test-technique.pdf"
-  },
-  {
-    title: "QA Introduction",
-    issuer: "Pelatihan Daring",
-    date: "2025",
-    category: "QA & Audit",
-    image: "assets/images/sertifikat-qa-introduction.jpg",
-    fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-qa-introduction.pdf"
-  },
-  {
-    title: "QA in Software Development Life Cycle (SDLC)",
-    issuer: "Pelatihan Daring",
-    date: "2025",
-    category: "QA & Audit",
-    image: "assets/images/sertifikat-qa-sdlc.jpg",
-    fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-qa-sdlc.pdf"
-  },
-  {
-    title: "Analisis Data Excel",
-    issuer: "Pelatihan Daring",
-    date: "2025",
+    date: "2026",
     category: "Excel & Data",
-    image: "assets/images/sertifikat-analisis-data-excel.jpg",
+    image: "assets/images/sertifikat-agregate-data-excel.jpg",
     fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-analisis-data-excel.pdf"
+    link: "assets/files/Agregate-Data-in-Microsoft-Excel.pdf"
   },
   {
-    title: "Portfolio in MS Excel",
+    title: "Basic Formula in Microsoft Excel",
     issuer: "Pelatihan Daring",
-    date: "2025",
+    date: "2026",
     category: "Excel & Data",
-    image: "assets/images/sertifikat-portfolio-excel.jpg",
+    image: "assets/images/sertifikat-basic-formula-excel.jpg",
     fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-portfolio-excel.pdf"
+    link: "assets/files/Basic-Formula-in-Microsoft-Excel.pdf"
   },
   {
-    title: "Microsoft Excel Intermediate",
+    title: "Chart with Microsoft Excel",
     issuer: "Pelatihan Daring",
-    date: "2025",
+    date: "2026",
     category: "Excel & Data",
-    image: "assets/images/sertifikat-excel-intermediate.jpg",
+    image: "assets/images/sertifikat-chart-excel.jpg",
     fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-excel-intermediate.pdf"
+    link: "assets/files/Chart-with-Microsoft-Excel.pdf"
+  },
+  {
+    title: "Conditional If-Else in Microsoft Excel",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-conditional-if-else-excel.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Conditional-If-Else-in-Microsoft-Excel.pdf"
+  },
+  {
+    title: "Data Cleansing, Sort & Filter in Microsoft Excel",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-data-cleansing-excel.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Data-Cleansing,-Sort-&-Filter-in-Microsoft-Excel.pdf"
+  },
+  {
+    title: "Data Formatting in Microsoft Excel",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-data-formatting-excel.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Data-Formatting-in-Microsoft-Excel.pdf"
+  },
+  {
+    title: "Data Formatting",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-data-formatting.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Data-Formatting.pdf"
+  },
+  {
+    title: "Data Visualization",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-data-visualization.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Data-Visualization.pdf"
+  },
+  {
+    title: "Date and Time Manipulation",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-date-time-manipulation.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Date-and-Time-Manipulation.pdf"
+  },
+  {
+    title: "Error Handling",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-error-handling.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Error-Handling.pdf"
+  },
+  {
+    title: "Exploring Microsoft Excel Home Tab",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-excel-home-tab.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Exploring-Microsoft-Excel-Home-Tab.pdf"
+  },
+  {
+    title: "Intermediate Math Function 1",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-math-function-1.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Intermediate-Math-Function-1.pdf"
+  },
+  {
+    title: "Intermediate Math Function 2",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-math-function-2.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Intermediate-Math-Function-2.pdf"
+  },
+  {
+    title: "Logical and Information Function",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-logical-information-function.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/LOGICAL-AND-INFORMATION-FUNCTION.pdf"
+  },
+  {
+    title: "Lookup and Index Match",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-lookup-index-match.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Look-and-Index-Match.pdf"
   },
   {
     title: "Microsoft Excel Basic",
     issuer: "Pelatihan Daring",
-    date: "2025",
+    date: "2026",
     category: "Excel & Data",
     image: "assets/images/sertifikat-excel-basic.jpg",
     fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-excel-basic.pdf"
+    link: "assets/files/Microsoft-Excel-Basic.pdf"
   },
   {
-    title: "Jago Project Management dari Nol",
+    title: "Microsoft Excel Features",
     issuer: "Pelatihan Daring",
-    date: "2025",
-    category: "Project Mgmt",
-    image: "assets/images/sertifikat-project-management.jpg",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-excel-features.jpg",
     fallbackImage: FALLBACK_IMG,
-    link: "assets/files/sertifikat-project-management.pdf"
+    link: "assets/files/Microsoft-Excel-Features.pdf"
+  },
+  {
+    title: "Pivot Table #1",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-pivot-table-1.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Pivot-Table-%231.pdf"
+  },
+  {
+    title: "Pivot Table #2",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-pivot-table-2.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Pivot-Table-%232.pdf"
+  },
+  {
+    title: "Pivot Table #3",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-pivot-table-3.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Pivot-Table-%233.pdf"
+  },
+  {
+    title: "Pivot Table #4",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-pivot-table-4.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Pivot-Table-%234.pdf"
+  },
+  {
+    title: "Portfolio in Microsoft Excel",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-portfolio-excel.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Portfolio-in-Microsoft-Excel.pdf"
+  },
+  {
+    title: "Table Features",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-table-features.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Table-Features.pdf"
+  },
+  {
+    title: "Worksheet and Workbook in Microsoft Excel",
+    issuer: "Pelatihan Daring",
+    date: "2026",
+    category: "Excel & Data",
+    image: "assets/images/sertifikat-worksheet-workbook-excel.jpg",
+    fallbackImage: FALLBACK_IMG,
+    link: "assets/files/Worksheet-and-Workbook-in-Microsoft-Excel.pdf"
   }
 ];
