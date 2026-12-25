@@ -3,6 +3,45 @@
 // =========================================
 document.addEventListener("DOMContentLoaded", function () {
   // -----------------------------------------
+  // 0. HELPER KEAMANAN & DATA GLOBAL
+  // -----------------------------------------
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function sanitizeUrl(url) {
+    const raw = String(url == null ? "" : url).trim();
+    if (!raw) return "";
+    if (/^(https?:\/\/|mailto:|tel:)/i.test(raw)) return raw;
+    if (/^(assets\/|\.?\/)[^\s]+$/i.test(raw) && !raw.includes("..")) return raw;
+    return "";
+  }
+
+  function sanitizeImageSrc(src, fallback) {
+    const fb = typeof fallback === "string" && fallback.trim() ? fallback.trim() : "";
+    const raw = String(src == null ? "" : src).trim();
+    if (!raw) return fb;
+    if (/^data:image\/(svg\+xml|png|jpeg|jpg|webp);/i.test(raw)) return raw;
+    if (/^(https?:\/\/|assets\/|\.?\/)[^\s]+$/i.test(raw) && !raw.includes("..")) return raw;
+    return fb;
+  }
+
+  function getGlobalArray(name) {
+    if (Array.isArray(window[name])) return window[name];
+    try {
+      const val = Function("return typeof " + name + " !== 'undefined' ? " + name + " : [];")();
+      return Array.isArray(val) ? val : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // -----------------------------------------
   // 1. THEME TOGGLE
   // -----------------------------------------
   const root = document.documentElement;
@@ -17,13 +56,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (theme === "dark") {
-      themeIcon.innerHTML = SUN_SVG;
-      themeLabel.textContent = "Mode Terang";
-    } else {
-      themeIcon.innerHTML = MOON_SVG;
-      themeLabel.textContent = "Mode Gelap";
-    }
+    if (themeIcon) themeIcon.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
+    if (themeLabel) themeLabel.textContent = theme === "dark" ? "Mode Terang" : "Mode Gelap";
     try {
       localStorage.setItem("portfolio_theme", theme);
     } catch (e) {
@@ -42,29 +76,69 @@ document.addEventListener("DOMContentLoaded", function () {
     applyTheme(saved);
   })();
 
-  themeToggle.addEventListener("click", function () {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-  });
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+  }
+
+  // -----------------------------------------
+  // 1b. MOBILE NAVIGATION TOGGLE
+  // -----------------------------------------
+  const navToggle = document.getElementById("navToggle");
+  const primaryNav = document.getElementById("primaryNav");
+
+  function setNavOpen(isOpen) {
+    if (!navToggle || !primaryNav) return;
+    primaryNav.classList.toggle("open", isOpen);
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  if (navToggle && primaryNav) {
+    navToggle.addEventListener("click", function () {
+      const expanded = navToggle.getAttribute("aria-expanded") === "true";
+      setNavOpen(!expanded);
+    });
+
+    primaryNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setNavOpen(false);
+      });
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 980) setNavOpen(false);
+    });
+  }
 
   // -----------------------------------------
   // 2. RENDER PENGALAMAN KERJA (dari EXPERIENCES)
   // -----------------------------------------
   const projectsGrid = document.getElementById("projectsGrid");
+  const experiencesData = getGlobalArray("EXPERIENCES");
 
   function renderProjects() {
-    projectsGrid.innerHTML = EXPERIENCES.map(function (exp) {
+    if (!projectsGrid) return;
+    if (!experiencesData.length) {
+      projectsGrid.innerHTML = '<p class="section-sub">Data pengalaman belum tersedia.</p>';
+      return;
+    }
+
+    projectsGrid.innerHTML = experiencesData.map(function (exp) {
+      const fallback = sanitizeImageSrc(exp.fallbackImage, "");
+      const imgSrc = sanitizeImageSrc(exp.image, fallback);
       return (
-        '<button type="button" class="project-card" data-id="' + exp.id + '">' +
+        '<button type="button" class="project-card" data-id="' + escapeHtml(exp.id) + '">' +
           '<div class="project-thumb">' +
-            '<img src="' + exp.image + '" data-fallback="' + exp.fallbackImage + '" alt="' + exp.imageAlt + '" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.fallback;" />' +
-            '<span class="project-period-pill">' + exp.period + '</span>' +
+            '<img src="' + escapeHtml(imgSrc) + '" data-fallback="' + escapeHtml(fallback) + '" alt="' + escapeHtml(exp.imageAlt || exp.title) + '" loading="lazy" onerror="this.onerror=null;if(this.dataset.fallback)this.src=this.dataset.fallback;" />' +
+            '<span class="project-period-pill">' + escapeHtml(exp.period) + '</span>' +
           '</div>' +
           '<div class="project-footer">' +
-            '<span class="project-num">' + exp.num + '</span>' +
+            '<span class="project-num">' + escapeHtml(exp.num) + '</span>' +
             '<div class="project-info">' +
-              '<div class="project-title">' + exp.shortTitle + '</div>' +
-              '<div class="project-org">' + exp.org + ' &bull; ' + exp.type + '</div>' +
+              '<div class="project-title">' + escapeHtml(exp.shortTitle || exp.title) + '</div>' +
+              '<div class="project-org">' + escapeHtml(exp.org) + ' &bull; ' + escapeHtml(exp.type) + '</div>' +
             '</div>' +
             '<span class="project-arrow" aria-hidden="true">' +
               '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>' +
@@ -89,47 +163,84 @@ document.addEventListener("DOMContentLoaded", function () {
   const modalPoints = document.getElementById("modalPoints");
   const modalTags = document.getElementById("modalTags");
   const modalClose = document.getElementById("modalClose");
+  let lastFocusedTrigger = null;
 
-  function openModal(id) {
-    const exp = EXPERIENCES.find(function (item) { return item.id === id; });
-    if (!exp) return;
+  function openModal(id, triggerEl) {
+    const exp = experiencesData.find(function (item) { return item.id === id; });
+    if (!exp || !modal) return;
 
-    modalImg.onerror = function () {
-      this.onerror = null;
-      this.src = exp.fallbackImage;
-    };
-    modalImg.src = exp.image;
-    modalImg.alt = exp.imageAlt;
-    modalType.textContent = exp.type;
-    modalPeriod.textContent = exp.period;
-    modalTitle.textContent = exp.title;
-    modalOrg.textContent = exp.org;
-    modalPoints.innerHTML = exp.points
-      .map(function (p) { return "<li>" + p + "</li>"; })
-      .join("");
-    modalTags.innerHTML = exp.tags
-      .map(function (t) { return '<span class="skill-pill">' + t + "</span>"; })
-      .join("");
+    lastFocusedTrigger = triggerEl || document.activeElement;
+
+    const fallback = sanitizeImageSrc(exp.fallbackImage, "");
+    const imgSrc = sanitizeImageSrc(exp.image, fallback);
+
+    if (modalImg) {
+      modalImg.onerror = function () {
+        this.onerror = null;
+        if (fallback) this.src = fallback;
+      };
+      modalImg.src = imgSrc;
+      modalImg.alt = exp.imageAlt || exp.title || "";
+    }
+
+    if (modalType) modalType.textContent = exp.type || "";
+    if (modalPeriod) modalPeriod.textContent = exp.period || "";
+    if (modalTitle) modalTitle.textContent = exp.title || "";
+    if (modalOrg) modalOrg.textContent = exp.org || "";
+
+    if (modalPoints) {
+      const points = Array.isArray(exp.points) ? exp.points : [];
+      modalPoints.innerHTML = points
+        .map(function (p) { return "<li>" + escapeHtml(p) + "</li>"; })
+        .join("");
+    }
+
+    if (modalTags) {
+      const tags = Array.isArray(exp.tags) ? exp.tags : [];
+      modalTags.innerHTML = tags
+        .map(function (t) { return '<span class="skill-pill">' + escapeHtml(t) + "</span>"; })
+        .join("");
+    }
+
+    modal.removeAttribute("hidden");
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
+    if (modalClose) modalClose.focus();
   }
 
   function closeModal() {
+    if (!modal) return;
     modal.classList.remove("open");
+    modal.setAttribute("hidden", "");
     document.body.style.overflow = "";
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
   }
 
-  projectsGrid.addEventListener("click", function (e) {
-    const card = e.target.closest(".project-card");
-    if (card) openModal(card.getAttribute("data-id"));
-  });
+  if (projectsGrid) {
+    projectsGrid.addEventListener("click", function (e) {
+      const card = e.target.closest(".project-card");
+      if (card) openModal(card.getAttribute("data-id"), card);
+    });
+  }
 
-  modalClose.addEventListener("click", closeModal);
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal) closeModal();
-  });
+  if (modalClose) modalClose.addEventListener("click", closeModal);
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    if (e.key === "Escape") {
+      if (modal && modal.classList.contains("open")) {
+        closeModal();
+      } else {
+        setNavOpen(false);
+      }
+    }
   });
 
   // -----------------------------------------
@@ -137,17 +248,24 @@ document.addEventListener("DOMContentLoaded", function () {
   // -----------------------------------------
   const trainingGrid = document.getElementById("trainingGrid");
   const trainingTabs = document.getElementById("trainingTabs");
+  const trainingsData = getGlobalArray("TRAININGS");
 
   function renderTrainings(filter) {
+    if (!trainingGrid) return;
     const items = filter === "all"
-      ? TRAININGS
-      : TRAININGS.filter(function (t) { return t.cat === filter; });
+      ? trainingsData
+      : trainingsData.filter(function (t) { return t.cat === filter; });
+
+    if (!items.length) {
+      trainingGrid.innerHTML = '<p class="section-sub">Tidak ada data pelatihan pada kategori ini.</p>';
+      return;
+    }
 
     trainingGrid.innerHTML = items.map(function (t) {
       return (
         '<article class="training-card">' +
-          '<span class="training-cat' + (t.brass ? " brass" : "") + '">' + t.label + '</span>' +
-          '<div class="training-title">' + t.title + '</div>' +
+          '<span class="training-cat' + (t.brass ? " brass" : "") + '">' + escapeHtml(t.label) + '</span>' +
+          '<div class="training-title">' + escapeHtml(t.title) + '</div>' +
         '</article>'
       );
     }).join("");
@@ -155,39 +273,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
   renderTrainings("all");
 
-  trainingTabs.addEventListener("click", function (e) {
-    const btn = e.target.closest(".tab-btn");
-    if (!btn) return;
-    const filter = btn.getAttribute("data-filter");
-    trainingTabs.querySelectorAll(".tab-btn").forEach(function (b) {
-      b.classList.remove("active");
+  if (trainingTabs) {
+    trainingTabs.addEventListener("click", function (e) {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      const filter = btn.getAttribute("data-filter") || "all";
+      trainingTabs.querySelectorAll(".tab-btn").forEach(function (b) {
+        const isActive = b === btn;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
+      renderTrainings(filter);
     });
-    btn.classList.add("active");
-    renderTrainings(filter);
-  });
+  }
 
   // -----------------------------------------
   // 5. RENDER KARYA / PROJECT + LINK
   // -----------------------------------------
   const workGrid = document.getElementById("workGrid");
+  const projectsData = getGlobalArray("PROJECTS");
 
   function renderWorkProjects() {
     if (!workGrid) return;
+    if (!projectsData.length) {
+      workGrid.innerHTML = '<p class="section-sub">Data karya &amp; proyek belum tersedia.</p>';
+      return;
+    }
 
-    workGrid.innerHTML = PROJECTS.map(function (p) {
+    workGrid.innerHTML = projectsData.map(function (p) {
       const links = [];
+      const safeLink = sanitizeUrl(p.link);
+      const safeRepo = sanitizeUrl(p.repo);
 
-      if (p.link) {
+      if (safeLink) {
         links.push(
-          '<a class="btn-link" href="' + p.link + '" target="_blank" rel="noopener">' +
-            (p.linkLabel || "Lihat Karya") +
+          '<a class="btn-link" href="' + escapeHtml(safeLink) + '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(p.linkLabel || "Lihat Karya") +
           "</a>"
         );
       }
 
-      if (p.repo) {
+      if (safeRepo) {
         links.push(
-          '<a class="btn-link secondary" href="' + p.repo + '" target="_blank" rel="noopener">Repository</a>'
+          '<a class="btn-link secondary" href="' + escapeHtml(safeRepo) + '" target="_blank" rel="noopener noreferrer">Repository</a>'
         );
       }
 
@@ -195,16 +323,20 @@ document.addEventListener("DOMContentLoaded", function () {
         links.push('<span class="btn-link disabled">Link belum diisi</span>');
       }
 
+      const fallback = sanitizeImageSrc(p.fallbackImage, "");
+      const imgSrc = sanitizeImageSrc(p.image, fallback);
+      const tags = Array.isArray(p.tags) ? p.tags : [];
+
       return (
         '<article class="work-card">' +
           '<div class="work-thumb">' +
-            '<img src="' + p.image + '" data-fallback="' + p.fallbackImage + '" alt="' + p.title + '" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.fallback;" />' +
+            '<img src="' + escapeHtml(imgSrc) + '" data-fallback="' + escapeHtml(fallback) + '" alt="' + escapeHtml(p.title) + '" loading="lazy" onerror="this.onerror=null;if(this.dataset.fallback)this.src=this.dataset.fallback;" />' +
           '</div>' +
           '<div class="work-body">' +
-            '<h3 class="work-title">' + p.title + '</h3>' +
-            '<p class="work-desc">' + p.desc + '</p>' +
+            '<h3 class="work-title">' + escapeHtml(p.title) + '</h3>' +
+            '<p class="work-desc">' + escapeHtml(p.desc) + '</p>' +
             '<div class="work-tags">' +
-              p.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") +
+              tags.map(function (t) { return "<span>" + escapeHtml(t) + "</span>"; }).join("") +
             '</div>' +
             '<div class="work-actions">' + links.join("") + '</div>' +
           '</div>' +
@@ -216,30 +348,71 @@ document.addEventListener("DOMContentLoaded", function () {
   renderWorkProjects();
 
   // -----------------------------------------
+  // 5b. NAVIGASI CAROUSEL KARYA & PROYEK
+  // -----------------------------------------
+  const workPrev = document.getElementById("workPrev");
+  const workNext = document.getElementById("workNext");
+
+  function updateWorkNav() {
+    if (!workGrid || !workPrev || !workNext) return;
+    const maxScroll = workGrid.scrollWidth - workGrid.clientWidth;
+    workPrev.disabled = workGrid.scrollLeft <= 2;
+    workNext.disabled = maxScroll <= 2 || workGrid.scrollLeft >= maxScroll - 2;
+  }
+
+  if (workGrid && workPrev && workNext) {
+    const getWorkStep = function () {
+      const card = workGrid.querySelector(".work-card");
+      return card ? card.offsetWidth + 16 : 296;
+    };
+
+    workPrev.addEventListener("click", function () {
+      workGrid.scrollBy({ left: -getWorkStep() * 2, behavior: "smooth" });
+    });
+
+    workNext.addEventListener("click", function () {
+      workGrid.scrollBy({ left: getWorkStep() * 2, behavior: "smooth" });
+    });
+
+    workGrid.addEventListener("scroll", updateWorkNav, { passive: true });
+    window.addEventListener("resize", updateWorkNav);
+    requestAnimationFrame(updateWorkNav);
+  }
+
+  // -----------------------------------------
   // 6. RENDER SERTIFIKAT + LINK
   // -----------------------------------------
   const certGrid = document.getElementById("certGrid");
+  const certificatesData = getGlobalArray("CERTIFICATES");
 
   function renderCertificates() {
     if (!certGrid) return;
+    if (!certificatesData.length) {
+      certGrid.innerHTML = '<p class="section-sub">Data sertifikat belum tersedia.</p>';
+      return;
+    }
 
-    certGrid.innerHTML = CERTIFICATES.map(function (c) {
-      const linkHtml = c.link
-        ? '<a class="btn-link" href="' + c.link + '" target="_blank" rel="noopener">Lihat Sertifikat</a>'
+    certGrid.innerHTML = certificatesData.map(function (c) {
+      const safeLink = sanitizeUrl(c.link);
+      const linkHtml = safeLink
+        ? '<a class="btn-link" href="' + escapeHtml(safeLink) + '" target="_blank" rel="noopener noreferrer">Lihat Sertifikat</a>'
         : '<span class="btn-link disabled">Link belum diisi</span>';
+
+      const fallback = sanitizeImageSrc(c.fallbackImage, "");
+      const imgSrc = sanitizeImageSrc(c.image, fallback);
 
       return (
         '<article class="cert-card">' +
           '<div class="cert-thumb">' +
-            '<img src="' + c.image + '" data-fallback="' + c.fallbackImage + '" alt="Sertifikat ' + c.title + '" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.fallback;" />' +
+            '<img src="' + escapeHtml(imgSrc) + '" data-fallback="' + escapeHtml(fallback) + '" alt="Sertifikat ' + escapeHtml(c.title) + '" loading="lazy" onerror="this.onerror=null;if(this.dataset.fallback)this.src=this.dataset.fallback;" />' +
           '</div>' +
           '<div class="cert-body">' +
             '<div class="cert-meta">' +
-              '<span>' + c.category + '</span>' +
-              '<span>' + c.date + '</span>' +
+              '<span>' + escapeHtml(c.category) + '</span>' +
+              '<span>' + escapeHtml(c.date) + '</span>' +
             '</div>' +
-            '<h3 class="cert-title">' + c.title + '</h3>' +
-            '<div class="cert-issuer">' + c.issuer + '</div>' +
+            '<h3 class="cert-title">' + escapeHtml(c.title) + '</h3>' +
+            '<div class="cert-issuer">' + escapeHtml(c.issuer) + '</div>' +
             '<div class="cert-link">' + linkHtml + '</div>' +
           '</div>' +
         '</article>'
@@ -250,12 +423,45 @@ document.addEventListener("DOMContentLoaded", function () {
   renderCertificates();
 
   // -----------------------------------------
+  // 6b. NAVIGASI CAROUSEL SERTIFIKAT
+  // -----------------------------------------
+  const certPrev = document.getElementById("certPrev");
+  const certNext = document.getElementById("certNext");
+
+  function updateCertNav() {
+    if (!certGrid || !certPrev || !certNext) return;
+    const maxScroll = certGrid.scrollWidth - certGrid.clientWidth;
+    certPrev.disabled = certGrid.scrollLeft <= 2;
+    certNext.disabled = maxScroll <= 2 || certGrid.scrollLeft >= maxScroll - 2;
+  }
+
+  if (certGrid && certPrev && certNext) {
+    const getScrollStep = function () {
+      const card = certGrid.querySelector(".cert-card");
+      return card ? card.offsetWidth + 14 : 280;
+    };
+
+    certPrev.addEventListener("click", function () {
+      certGrid.scrollBy({ left: -getScrollStep() * 2, behavior: "smooth" });
+    });
+
+    certNext.addEventListener("click", function () {
+      certGrid.scrollBy({ left: getScrollStep() * 2, behavior: "smooth" });
+    });
+
+    certGrid.addEventListener("scroll", updateCertNav, { passive: true });
+    window.addEventListener("resize", updateCertNav);
+    requestAnimationFrame(updateCertNav);
+  }
+
+  // -----------------------------------------
   // 7. COPY TO CLIPBOARD + TOAST
   // -----------------------------------------
   const toast = document.getElementById("toast");
   let toastTimer = null;
 
   function showToast(msg) {
+    if (!toast) return;
     toast.textContent = msg;
     toast.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
@@ -295,7 +501,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
+      copyText(btn.getAttribute("data-copy") || "", btn.getAttribute("data-label") || "Teks");
     });
   });
 });
